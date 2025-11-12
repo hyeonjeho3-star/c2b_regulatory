@@ -782,7 +782,7 @@ elif menu == "📝 실행 체크리스트":
     
     # 전체 진행률 계산
     total_items = sum(len(items) for items in checklists.values())
-    completed_items = sum(1 for items in checklists.values() for _, _, _ in items if st.session_state.checklist.get(_[0], False))
+    completed_items = sum(1 for items in checklists.values() for item_id, text, is_critical in items if st.session_state.checklist.get(item_id, False))
     overall_progress = (completed_items / total_items) * 100 if total_items > 0 else 0
     
     st.markdown(f"### 전체 진행률: {completed_items}/{total_items} ({overall_progress:.1f}%)")
